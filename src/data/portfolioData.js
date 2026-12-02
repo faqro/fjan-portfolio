@@ -7,6 +7,7 @@ import bicerinLogo from "@/assets/bicerin.jpg";
 import blastfortLogo from "@/assets/blastfort.jpg";
 import qauthifyLogo from "@/assets/qauthify.jpg";
 import glimmerdeepLogo from "@/assets/glimmerdeep.jpg";
+import wiisteroLogo from "@/assets/wiistero.jpg";
 
 import quentoLogo from "@/assets/xp/quento.jpg";
 import shabodiLogo from "@/assets/xp/shabodi.jpg";
@@ -96,7 +97,7 @@ export const projectsList = [
       "Lightweight collaborative AI-integrated code editor designed for fast, real-time pair programming and intelligent inline assistance.",
     image: qwalecodeLogo,
     url: "https://github.com/faqro/qwale-code",
-    tags: ["AI Editor", "Collaboration"],
+    tags: ["IDE", "Collaboration"],
     pastel: "from-violet-100/70 via-white/70 to-sky-100/70",
     accentBadge: "bg-violet-100/90 text-violet-700",
   },
@@ -152,6 +153,16 @@ export const projectsList = [
     tags: ["JavaScript", "Multiplayer"],
     pastel: "from-orange-100/70 via-white/70 to-amber-100/70",
     accentBadge: "bg-orange-100/90 text-orange-700"
+  },
+  {
+    name: "Wiistero",
+    subtitle: "github.com/faqro/wiistero",
+    description: "A multi-platform C++ library implementing Trystero's peer-to-peer wire protocol for Wii and 3DS.",
+    image: wiisteroLogo,
+    url: "http://github.com/faqro/wiistero",
+    tags: ["Networking", "WebRTC"],
+    pastel: "from-red-100/70 via-white/70 to-orange-100/70",
+    accentBadge: "bg-red-100/90 text-red-700"
   },
   {
     name: "Glimmerdeep",

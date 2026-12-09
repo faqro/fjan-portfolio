@@ -8,6 +8,7 @@ import blastfortLogo from "@/assets/blastfort.jpg";
 import qauthifyLogo from "@/assets/qauthify.jpg";
 import glimmerdeepLogo from "@/assets/glimmerdeep.jpg";
 import wiisteroLogo from "@/assets/wiistero.jpg";
+import studyseshLogo from "@/assets/studysesh.jpg";
 
 import quentoLogo from "@/assets/xp/quento.jpg";
 import shabodiLogo from "@/assets/xp/shabodi.jpg";
@@ -84,7 +85,7 @@ export const projectsList = [
     name: "StudySesh",
     subtitle: "github.com/studysesh-app/studysesh",
     description: "Tutoring/studying/social networking app for college students.",
-    image: null,
+    image: studyseshLogo,
     url: "https://github.com/studysesh-app/studysesh",
     tags: ["Tutoring", "React Native"],
     pastel: "from-red-100/70 via-white/70 to-rose-100/70",

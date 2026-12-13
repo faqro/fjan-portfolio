@@ -22,7 +22,7 @@ export default function ProjectsSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: idx * 0.06 }}
             whileHover={{ y: -4, scale: 1.015 }}
-            className="group relative glass-panel rounded-glass-sm p-4 flex flex-col justify-between overflow-hidden transition-shadow hover:shadow-[0_14px_34px_rgba(148,163,184,0.2)]"
+            className="group relative glass-panel rounded-glass-sm p-4 flex flex-col justify-between overflow-hidden transition-shadow"
           >
             {/* Pastel hover aura */}
             <div

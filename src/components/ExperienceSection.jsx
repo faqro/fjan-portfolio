@@ -76,7 +76,7 @@ export default function ExperienceSection() {
               <motion.div
                 whileHover={{ x: 4 }}
                 transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                className="glass-panel rounded-glass p-5 sm:p-6 relative isolate overflow-hidden hover:shadow-[0_14px_40px_rgba(148,163,184,0.18)] transition-shadow duration-300"
+                className="glass-panel rounded-glass p-5 sm:p-6 relative isolate overflow-hidden transition-shadow duration-300"
               >
                 <div
                   className={`absolute inset-0 z-0 bg-gradient-to-r ${item.accent} opacity-25 group-hover:opacity-50 transition-opacity duration-300 pointer-events-none`}

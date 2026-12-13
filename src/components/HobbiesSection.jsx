@@ -22,7 +22,7 @@ export default function HobbiesSection() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               whileHover={{ y: -6 }}
-              className={`${spanClass} group glass-panel rounded-glass overflow-hidden flex flex-col relative hover:shadow-[0_20px_50px_rgba(148,163,184,0.22)] transition-shadow`}
+              className={`${spanClass} group glass-panel rounded-glass overflow-hidden flex flex-col relative transition-shadow`}
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${hobby.gradient} opacity-30 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none`}

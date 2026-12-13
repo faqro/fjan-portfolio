@@ -67,7 +67,7 @@ export default function ContactSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: idx * 0.07 }}
             whileHover={{ y: -5, scale: 1.02 }}
-            className="group glass-panel rounded-glass p-5 relative overflow-hidden flex flex-col justify-between hover:shadow-[0_18px_45px_rgba(148,163,184,0.2)] transition-shadow"
+            className="group glass-panel rounded-glass p-5 relative overflow-hidden flex flex-col justify-between transition-shadow"
           >
             <div
               className={`absolute inset-0 bg-gradient-to-br ${item.pastel} opacity-35 group-hover:opacity-75 transition-opacity pointer-events-none`}

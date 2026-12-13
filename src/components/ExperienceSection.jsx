@@ -13,10 +13,7 @@ export default function ExperienceSection() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div className="[&>div]:mb-0">
           <SectionHeader
-            eyebrow="Journey"
             title="Experience & Education"
-            subtitle="Where I've worked and studied."
-            pillColor="bg-emerald-100/80 text-emerald-700"
           />
         </div>
 
@@ -79,7 +76,7 @@ export default function ExperienceSection() {
               <motion.div
                 whileHover={{ x: 4 }}
                 transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                className="glass-panel rounded-3xl p-5 sm:p-6 relative isolate overflow-hidden hover:shadow-[0_14px_40px_rgba(148,163,184,0.18)] transition-shadow duration-300"
+                className="glass-panel rounded-glass p-5 sm:p-6 relative isolate overflow-hidden hover:shadow-[0_14px_40px_rgba(148,163,184,0.18)] transition-shadow duration-300"
               >
                 <div
                   className={`absolute inset-0 z-0 bg-gradient-to-r ${item.accent} opacity-25 group-hover:opacity-50 transition-opacity duration-300 pointer-events-none`}
@@ -88,22 +85,22 @@ export default function ExperienceSection() {
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5">
                     {item.image ? (
-                      <div className="w-12 h-12 rounded-2xl overflow-hidden bg-white p-1 shadow-sm ring-1 ring-slate-100 shrink-0">
+                      <div className="w-12 h-12 rounded-glass-xs overflow-hidden shadow-sm shrink-0">
                         <img
                           src={item.image}
                           alt={item.company}
-                          className="w-full h-full object-cover rounded-xl"
+                          className="w-full h-full object-cover"
                         />
                       </div>
                     ) : (
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-100 to-sky-100 flex items-center justify-center text-violet-700 shadow-sm shrink-0">
+                      <div className="w-12 h-12 rounded-glass-xs bg-gradient-to-br from-violet-100 to-sky-100 flex items-center justify-center text-violet-700 shadow-sm shrink-0">
                         <GraduationCap className="w-6 h-6" />
                       </div>
                     )}
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                        <h3 className="text-base sm:text-lg font-display font-bold text-slate-900">
                           {item.company}
                         </h3>
                         {item.current && (

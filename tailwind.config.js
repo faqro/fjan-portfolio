@@ -59,7 +59,14 @@ module.exports = {
           gray: "hsl(var(--themegray))",
         },
       },
+      fontFamily: {
+        sans: ["Space Grotesk", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        display: ["Space Mono", "ui-monospace", "monospace"],
+      },
       borderRadius: {
+        glass: "1.75rem",
+        "glass-sm": "1.25rem",
+        "glass-xs": "0.875rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

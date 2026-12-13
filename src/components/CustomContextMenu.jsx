@@ -555,16 +555,16 @@ export default function CustomContextMenu({ onPlayGlimmerdeep }) {
               e.preventDefault();
               e.stopPropagation();
             }}
-            className="fixed z-[90] w-64 rounded-2xl bg-white/85 backdrop-blur-2xl border border-white/90 shadow-[0_18px_48px_rgba(15,23,42,0.16)] p-1.5 select-none text-slate-800"
+            className="fixed z-[90] w-64 rounded-glass-sm bg-white/85 backdrop-blur-2xl border border-white/90 shadow-[0_18px_48px_rgba(15,23,42,0.16)] p-1.5 select-none text-slate-800"
           >
             {/* Navigation strip: Back, Forward, Reload */}
-            <div className="grid grid-cols-3 gap-1 p-0.5 mb-1 rounded-xl bg-slate-100/70 border border-white/80">
+            <div className="grid grid-cols-3 gap-1 p-0.5 mb-1 rounded-glass-xs bg-slate-100/70 border border-white/80">
               <button
                 type="button"
                 role="menuitem"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={handleBack}
-                className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/90 hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-violet-300/80"
+                className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-glass-xs text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/90 hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-violet-300/80"
                 title="Back"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -575,7 +575,7 @@ export default function CustomContextMenu({ onPlayGlimmerdeep }) {
                 role="menuitem"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={handleForward}
-                className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/90 hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-violet-300/80"
+                className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-glass-xs text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/90 hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-violet-300/80"
                 title="Forward"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ export default function CustomContextMenu({ onPlayGlimmerdeep }) {
                 role="menuitem"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={handleReload}
-                className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/90 hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-violet-300/80"
+                className="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-glass-xs text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/90 hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-violet-300/80"
                 title={`Reload (${modKey}R)`}
               >
                 <RotateCw className="w-3.5 h-3.5" />
@@ -754,7 +754,7 @@ function MenuItem({ icon: Icon, label, shortcut, disabled = false, onClick }) {
       disabled={disabled}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className={`w-full flex items-center justify-between gap-3 px-2.5 py-1.5 rounded-xl text-[13px] font-medium transition-all text-left focus:outline-none ${
+      className={`w-full flex items-center justify-between gap-3 px-2.5 py-1.5 rounded-glass-xs text-[13px] font-medium transition-all text-left focus:outline-none ${
         disabled
           ? "text-slate-300 cursor-not-allowed"
           : "text-slate-700 hover:text-slate-900 hover:bg-gradient-to-r hover:from-violet-100/75 hover:via-sky-100/70 hover:to-teal-100/60 focus:bg-gradient-to-r focus:from-violet-100/75 focus:via-sky-100/70 focus:to-teal-100/60 active:scale-[0.99]"

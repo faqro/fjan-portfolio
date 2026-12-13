@@ -1,11 +1,8 @@
 import { motion } from "framer-motion";
 
 export default function SectionHeader({
-  eyebrow,
   title,
   titleAction,
-  subtitle,
-  pillColor = "bg-violet-100/80 text-violet-700",
 }) {
   return (
     <motion.div
@@ -15,24 +12,13 @@ export default function SectionHeader({
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="mb-8 sm:mb-10"
     >
-      {eyebrow && (
-        <span
-          className={`inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-3 border border-white/80 shadow-sm ${pillColor}`}
-        >
-          {eyebrow}
-        </span>
-      )}
       <div className="flex items-center gap-3">
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold tracking-tight text-slate-900">
           {title}
         </h2>
         {titleAction}
       </div>
-      {subtitle && (
-        <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
-          {subtitle}
-        </p>
-      )}
+      <div className="header-line mt-4 h-[2px] w-full rounded-full bg-gradient-to-r from-violet-400/80 via-sky-300/70 via-60% to-violet-300/10 shadow-[0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(99,102,241,0.25)]" />
     </motion.div>
   );
 }

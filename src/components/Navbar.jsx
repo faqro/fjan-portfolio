@@ -143,7 +143,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 340, damping: 26 }}
-              className="md:hidden max-w-5xl mx-auto mt-2 glass-panel-strong shadow-[0_14px_40px_rgba(15,23,42,0.28)] rounded-3xl p-3 pointer-events-auto"
+              className="md:hidden max-w-5xl mx-auto mt-2 glass-panel-strong shadow-[0_14px_40px_rgba(15,23,42,0.28)] rounded-glass p-3 pointer-events-auto"
             >
               <div className="grid grid-cols-2 gap-1.5">
                 {navItems.map((item) => {
@@ -152,7 +152,7 @@ export default function Navbar() {
                     <button
                       key={item.id}
                       onClick={() => scrollTo(item.id)}
-                      className={`px-4 py-2.5 rounded-2xl text-sm font-medium text-left transition-all ${
+                      className={`px-4 py-2.5 rounded-glass-sm text-sm font-medium text-left transition-all ${
                         isActive
                           ? "bg-gradient-to-r from-violet-100 to-sky-100 text-slate-900 shadow-sm"
                           : "text-slate-600 hover:bg-white/70"

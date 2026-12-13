@@ -41,7 +41,6 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
       <SectionHeader
-        eyebrow="Connect"
         title="Get in Touch"
         titleAction={
           <button
@@ -54,8 +53,6 @@ export default function ContactSection() {
             <User className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         }
-        subtitle="Open to professional inquiries, or just a coffee chat :)"
-        pillColor="bg-teal-100/80 text-teal-700"
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -70,14 +67,14 @@ export default function ContactSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: idx * 0.07 }}
             whileHover={{ y: -5, scale: 1.02 }}
-            className="group glass-panel rounded-3xl p-5 relative overflow-hidden flex flex-col justify-between hover:shadow-[0_18px_45px_rgba(148,163,184,0.2)] transition-shadow"
+            className="group glass-panel rounded-glass p-5 relative overflow-hidden flex flex-col justify-between hover:shadow-[0_18px_45px_rgba(148,163,184,0.2)] transition-shadow"
           >
             <div
               className={`absolute inset-0 bg-gradient-to-br ${item.pastel} opacity-35 group-hover:opacity-75 transition-opacity pointer-events-none`}
             />
 
             <div className="relative flex items-start justify-between mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-white/90 p-2.5 shadow-sm ring-1 ring-white group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-glass-sm bg-white/90 p-2.5 shadow-sm ring-1 ring-white group-hover:scale-105 transition-transform">
                 <img
                   src={item.image}
                   alt={item.contact}
@@ -111,7 +108,7 @@ export default function ContactSection() {
             </div>
 
             <div className="relative">
-              <h3 className="text-base font-bold text-slate-900">{item.contact}</h3>
+              <h3 className="text-base font-display font-bold text-slate-900">{item.contact}</h3>
               <p className="text-sm font-mono text-violet-700 truncate mt-0.5">
                 {item.username}
               </p>
@@ -149,7 +146,7 @@ export default function ContactSection() {
               exit={{ scale: 0.94, opacity: 0, y: 12 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full h-full [@media(min-width:640px)_and_(min-height:500px)]:h-auto [@media(min-width:640px)_and_(min-height:500px)]:max-w-xl bg-white/95 backdrop-blur-2xl border-0 [@media(min-width:640px)_and_(min-height:500px)]:border [@media(min-width:640px)_and_(min-height:500px)]:border-white/90 rounded-none [@media(min-width:640px)_and_(min-height:500px)]:rounded-3xl shadow-2xl p-6 sm:p-8 flex items-center justify-center overflow-y-auto"
+              className="relative w-full h-full [@media(min-width:640px)_and_(min-height:500px)]:h-auto [@media(min-width:640px)_and_(min-height:500px)]:max-w-xl bg-white/95 backdrop-blur-2xl border-0 [@media(min-width:640px)_and_(min-height:500px)]:border [@media(min-width:640px)_and_(min-height:500px)]:border-white/90 rounded-none [@media(min-width:640px)_and_(min-height:500px)]:rounded-glass shadow-2xl p-6 sm:p-8 flex items-center justify-center overflow-y-auto"
             >
               <button
                 type="button"
@@ -170,7 +167,7 @@ export default function ContactSection() {
                       className="w-28 h-28 landscape:w-20 landscape:h-20 [@media(min-width:640px)_and_(min-height:500px)]:w-20 [@media(min-width:640px)_and_(min-height:500px)]:h-20 rounded-full object-cover ring-4 ring-white shadow-md shrink-0"
                     />
                     <div className="min-w-0">
-                      <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">
+                      <h3 className="text-2xl font-display font-bold tracking-tight text-slate-900">
                         {profileData.name}
                       </h3>
                       <p className="text-sm font-medium text-teal-700 mt-1">
@@ -221,7 +218,7 @@ export default function ContactSection() {
                 </div>
 
                 {/* QR Code (bottom underneath links in portrait mobile; right side in landscape/desktop) */}
-                <div className="p-3 landscape:p-3.5 [@media(min-width:640px)_and_(min-height:500px)]:p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm shrink-0">
+                <div className="p-3 landscape:p-3.5 [@media(min-width:640px)_and_(min-height:500px)]:p-3.5 rounded-glass-sm bg-white border border-slate-200/80 shadow-sm shrink-0">
                   <QRCodeSVG
                     value={websiteUrl}
                     size={152}

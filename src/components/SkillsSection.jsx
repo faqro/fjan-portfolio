@@ -73,7 +73,7 @@ const SkillIconTile = forwardRef(function SkillIconTile(
               exit={{ opacity: 0, y: 6, scale: 0.92 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
             >
-              <div className="bg-slate-900/95 backdrop-blur-md text-white px-3 py-1.5 rounded-xl shadow-xl text-center border border-slate-700/80">
+              <div className="bg-slate-900/95 backdrop-blur-md text-white px-3 py-1.5 rounded-glass-xs shadow-xl text-center border border-slate-700/80">
                 <div className="text-xs font-bold leading-tight text-white">{name}</div>
                 <div className="text-[10px] text-violet-200 leading-tight mt-0.5">
                   {categoryLabel}
@@ -90,7 +90,7 @@ const SkillIconTile = forwardRef(function SkillIconTile(
         whileHover={{ y: -5, scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         transition={{ type: "spring", stiffness: 400, damping: 20 }}
-        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${bg} backdrop-blur-md border border-slate-400/40 shadow-[0_10px_24px_rgba(15,23,42,0.18)] flex items-center justify-center relative cursor-pointer transition-shadow hover:shadow-[0_14px_30px_rgba(15,23,42,0.28)] ${
+        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-glass-sm ${bg} backdrop-blur-md border border-slate-400/40 shadow-[0_10px_24px_rgba(15,23,42,0.18)] flex items-center justify-center relative cursor-pointer transition-shadow hover:shadow-[0_14px_30px_rgba(15,23,42,0.28)] ${
           showTooltip ? "ring-2 ring-violet-300/80" : ""
         }`}
       >
@@ -149,10 +149,7 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
       <SectionHeader
-        eyebrow="Toolkit"
         title="Technologies & Skills"
-        subtitle="The technologies and skills I use for everything."
-        pillColor="bg-violet-100/80 text-violet-700"
       />
 
       {/* Category Filter Pills */}
@@ -214,7 +211,7 @@ export default function SkillsSection() {
       </div>
 
       {/* Frosted Glass Icon Grid */}
-      <div className="glass-panel-strong rounded-[2rem] p-6 sm:p-8">
+      <div className="glass-panel-strong rounded-glass p-6 sm:p-8">
         {flatSkills.length > 0 ? (
           <div className="grid grid-cols-[repeat(auto-fill,3.5rem)] sm:grid-cols-[repeat(auto-fill,4rem)] justify-between gap-x-3 gap-y-3.5 sm:gap-x-3.5 sm:gap-y-4">
             {flatSkills.map((skill) => {

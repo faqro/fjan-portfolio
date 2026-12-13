@@ -5,7 +5,7 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: clip;
   }
   :root {
@@ -37,7 +37,7 @@
     --input: 220 25% 91%;
     --ring: 245 58% 65%;
  
-    --radius: 1rem;
+    --radius: 1.25rem;
 
     --themeblue: 210, 70%, 96%;
     --themepurple: 270, 33%, 95%;
@@ -53,33 +53,111 @@
   body {
     @apply bg-[#fafbff] text-slate-800 overflow-x-clip;
   }
+  h1, h2, h3, h4 {
+    font-family: 'Space Mono', ui-monospace, monospace;
+    letter-spacing: -0.02em;
+  }
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
 }
 
 @layer utilities {
-  .glass-panel {
-    @apply bg-white/65 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(148,163,184,0.12)];
+  /* Glass pane: clear frosted fill, refracted backdrop, specular glare, gradient rim light, deep soft shadow */
+  .glass-panel, .glass-panel-strong, .glass-pill {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(2) brightness(1.06);
+    backdrop-filter: blur(var(--glass-blur)) saturate(2) brightness(1.06);
+    background-image:
+      radial-gradient(120% 70% at 12% -10%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.22) 100%),
+      linear-gradient(180deg, rgba(255,255,255,0.18), rgba(190,205,255,0.1));
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow:
+      inset 0 2px 1px -1px rgba(255,255,255,1),
+      inset 2px 0 1px -1px rgba(255,255,255,0.7),
+      inset 0 -2px 3px -1px rgba(255,255,255,0.45),
+      inset 0 -14px 24px -12px rgba(110,130,255,0.18),
+      inset 0 0 40px rgba(255,255,255,0.18),
+      0 2px 4px rgba(50,60,130,0.08),
+      0 18px 40px -10px rgba(60,70,160,0.32),
+      0 40px 80px -30px rgba(60,70,160,0.3);
+    transition: box-shadow .35s ease, transform .35s ease, background-color .25s ease;
   }
-  .glass-panel-strong {
-    @apply bg-white/80 backdrop-blur-2xl border border-white/90 shadow-[0_12px_40px_rgba(148,163,184,0.16)];
+  .glass-panel:not(.absolute):not(.fixed):not(.relative):not(.sticky),
+  .glass-panel-strong:not(.absolute):not(.fixed):not(.relative):not(.sticky),
+  .glass-pill:not(.absolute):not(.fixed):not(.relative):not(.sticky) {
+    position: relative;
   }
+  /* Rim light that catches the glass edge: bright at top-left and bottom-right */
+  .glass-panel::before, .glass-panel-strong::before, .glass-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.15) 28%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.7) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .glass-panel { --glass-blur: 26px; background-color: rgba(255,255,255,0.26); }
+  .glass-panel-strong { --glass-blur: 38px; background-color: rgba(255,255,255,0.36); }
   .glass-pill {
-    @apply bg-white/70 backdrop-blur-md border border-white/85 shadow-[0_4px_16px_rgba(148,163,184,0.1)];
+    --glass-blur: 16px;
+    background-color: rgba(255,255,255,0.34);
+    box-shadow:
+      inset 0 1.5px 1px -1px rgba(255,255,255,1),
+      inset 0 -2px 3px -1px rgba(255,255,255,0.4),
+      0 1px 2px rgba(50,60,130,0.08),
+      0 10px 22px -6px rgba(60,70,160,0.32);
+  }
+  .glass-panel:hover, .glass-panel-strong:hover {
+    background-color: rgba(255,255,255,0.34);
+    box-shadow:
+      inset 0 2px 1px -1px rgba(255,255,255,1),
+      inset 2px 0 1px -1px rgba(255,255,255,0.8),
+      inset 0 -2px 3px -1px rgba(255,255,255,0.55),
+      inset 0 -14px 24px -12px rgba(110,130,255,0.24),
+      inset 0 0 50px rgba(255,255,255,0.28),
+      0 2px 4px rgba(50,60,130,0.1),
+      0 26px 54px -12px rgba(60,70,160,0.4),
+      0 50px 90px -32px rgba(60,70,160,0.34);
+  }
+  .glass-pill:hover { background-color: rgba(255,255,255,0.55); }
+  /* Cursor-following light that glides across the glass */
+  .glass-panel::after, .glass-panel-strong::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.26), rgba(255,255,255,0) 65%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .glass-panel:hover::after, .glass-panel-strong:hover::after { opacity: 1; }
+  .header-line {
+    background-size: 200% 100%;
+    animation: line-shimmer 7s ease-in-out infinite;
+  }
+  .float-slow { animation: float-slow 7s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .header-line, .float-slow { animation: none; }
   }
   .pastel-text-gradient {
     @apply bg-gradient-to-r from-violet-600 via-sky-500 to-teal-500 bg-clip-text text-transparent;
   }
 }
-
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #eef0fb;
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
@@ -88,3 +166,63 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+@keyframes line-shimmer {
+  0%, 100% { background-position: 0% 0; }
+  50% { background-position: 100% 0; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Custom cursor */
+.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+.custom-cursor-ring, .custom-cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity .25s ease;
+}
+.custom-cursor-ring.cursor-visible, .custom-cursor-dot.cursor-visible { opacity: 1; }
+.custom-cursor-ring-inner, .custom-cursor-dot-inner {
+  position: absolute; border-radius: 9999px; transform: translate(-50%, -50%);
+}
+.custom-cursor-ring-inner {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.14);
+  border: 1.5px solid rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(3px) saturate(1.6); backdrop-filter: blur(3px) saturate(1.6);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 0 0 1px rgba(99,102,241,0.28), 0 6px 18px -4px rgba(60,70,160,0.4);
+  transition: width .3s cubic-bezier(.22,1,.36,1), height .3s cubic-bezier(.22,1,.36,1),
+    border-radius .3s cubic-bezier(.22,1,.36,1), background-color .25s ease, border-color .25s ease, transform .2s ease;
+}
+.custom-cursor-dot-inner {
+  width: 6px; height: 6px; background: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.85);
+  transition: width .2s ease, height .2s ease, opacity .2s ease, background-color .2s ease;
+}
+.cursor-link .custom-cursor-ring-inner {
+  width: 58px; height: 58px; background: rgba(139,120,255,0.18); border-color: rgba(255,255,255,1);
+}
+.cursor-text .custom-cursor-ring-inner {
+  width: 3px; height: 28px; border-radius: 2px; background: rgba(79,70,229,0.75); border-color: transparent;
+}
+.cursor-grab .custom-cursor-ring-inner {
+  width: 72px; height: 72px; background: rgba(56,189,248,0.16); border-style: dashed;
+}
+.cursor-zoom .custom-cursor-ring-inner {
+  width: 66px; height: 66px; background: rgba(244,114,182,0.16); border-color: rgba(255,255,255,1);
+}
+.cursor-disabled .custom-cursor-ring-inner {
+  width: 30px; height: 30px; background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.7);
+}
+.cursor-pressed .custom-cursor-ring-inner { transform: translate(-50%, -50%) scale(0.82); }
+.cursor-link ~ .custom-cursor-dot .custom-cursor-dot-inner,
+.cursor-grab ~ .custom-cursor-dot .custom-cursor-dot-inner,
+.cursor-zoom ~ .custom-cursor-dot .custom-cursor-dot-inner,
+.cursor-text ~ .custom-cursor-dot .custom-cursor-dot-inner { opacity: 0; }
+
+.typewriter-caret {
+  display: inline-block; width: 0; height: 1em; vertical-align: text-bottom;
+  border-left: 2px solid #4f46e5; margin-left: 1px;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }

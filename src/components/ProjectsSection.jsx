@@ -7,10 +7,7 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
       <SectionHeader
-        eyebrow="Selected Work"
         title="Projects"
-        subtitle="Cool stuff that I've built."
-        pillColor="bg-sky-100/80 text-sky-700"
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -25,7 +22,7 @@ export default function ProjectsSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: idx * 0.06 }}
             whileHover={{ y: -4, scale: 1.015 }}
-            className="group relative glass-panel rounded-2xl p-4 flex flex-col justify-between overflow-hidden transition-shadow hover:shadow-[0_14px_34px_rgba(148,163,184,0.2)]"
+            className="group relative glass-panel rounded-glass-sm p-4 flex flex-col justify-between overflow-hidden transition-shadow hover:shadow-[0_14px_34px_rgba(148,163,184,0.2)]"
           >
             {/* Pastel hover aura */}
             <div
@@ -35,7 +32,7 @@ export default function ProjectsSection() {
             <div className="relative">
               <div className="flex items-start justify-between gap-2.5 mb-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-300 shrink-0">
+                  <div className="w-10 h-10 rounded-glass-xs overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-300 shrink-0">
                     {project.image ? (
                       <img
                         src={project.image}
@@ -51,7 +48,7 @@ export default function ProjectsSection() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-violet-700 transition-colors truncate">
+                    <h3 className="text-sm sm:text-base font-display font-bold text-slate-900 group-hover:text-violet-700 transition-colors truncate">
                       {project.name}
                     </h3>
                     <p className="text-[11px] font-mono text-slate-500 truncate">

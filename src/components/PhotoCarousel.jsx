@@ -304,10 +304,7 @@ export default function PhotoCarousel() {
   return (
     <section id="gallery" className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto overflow-x-clip">
       <SectionHeader
-        eyebrow="Photography"
         title="Through the Lens"
-        subtitle="Some pictures I've taken. Drag, swipe, or click any frame to expand."
-        pillColor="bg-amber-100/80 text-amber-800"
       />
 
       {/* Carousel Stage */}
@@ -394,7 +391,7 @@ export default function PhotoCarousel() {
                       else paginate(offset);
                     }
                   }}
-                  className={`absolute max-w-full lg:max-w-[52%] overflow-hidden rounded-[1.75rem] ${
+                  className={`absolute max-w-full lg:max-w-[52%] overflow-hidden rounded-glass ${
                     isCenter
                       ? "ring-2 ring-white/90 shadow-[0_24px_60px_rgba(15,23,42,0.6)] cursor-zoom-in active:cursor-grabbing"
                       : "ring-1 ring-white/80 shadow-[0_14px_32px_rgba(15,23,42,0.5)] cursor-pointer"
@@ -435,7 +432,7 @@ export default function PhotoCarousel() {
                   aria-label={`View ${photo.alt}`}
                 >
                   <div
-                    className={`w-14 h-10 sm:w-20 sm:h-12 rounded-xl overflow-hidden transition-all ${
+                    className={`w-14 h-10 sm:w-20 sm:h-12 rounded-glass-xs overflow-hidden transition-all ${
                       isActive
                         ? "scale-105 opacity-100"
                         : "opacity-55 hover:opacity-85"
@@ -451,7 +448,7 @@ export default function PhotoCarousel() {
                     <motion.span
                       layoutId="activeThumb"
                       transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      className="absolute -inset-1 rounded-2xl border-2 border-violet-400 pointer-events-none"
+                      className="absolute -inset-1 rounded-glass-sm border-2 border-violet-400 pointer-events-none"
                     />
                   )}
                 </button>
@@ -477,7 +474,7 @@ export default function PhotoCarousel() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full glass-panel-strong rounded-3xl p-3 sm:p-4"
+              className="relative max-w-4xl w-full glass-panel-strong rounded-glass p-3 sm:p-4"
             >
               <button
                 onClick={() => setLightboxOpen(false)}
@@ -489,7 +486,7 @@ export default function PhotoCarousel() {
               <img
                 src={currentPhoto.image}
                 alt={currentPhoto.alt}
-                className="w-full max-h-[80vh] object-contain rounded-2xl bg-black"
+                className="w-full max-h-[80vh] object-contain rounded-glass-sm bg-black"
               />
             </motion.div>
           </motion.div>

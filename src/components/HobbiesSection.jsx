@@ -6,10 +6,7 @@ export default function HobbiesSection() {
   return (
     <section id="hobbies" className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
       <SectionHeader
-        eyebrow="Beyond My Career"
         title="Life Outside Work"
-        subtitle="The stuff I do for fun in my free time."
-        pillColor="bg-rose-100/80 text-rose-700"
       />
 
       <div className="grid grid-cols-1 md:grid-cols-6 gap-5 sm:gap-6">
@@ -25,7 +22,7 @@ export default function HobbiesSection() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               whileHover={{ y: -6 }}
-              className={`${spanClass} group glass-panel rounded-[2rem] overflow-hidden flex flex-col relative hover:shadow-[0_20px_50px_rgba(148,163,184,0.22)] transition-shadow`}
+              className={`${spanClass} group glass-panel rounded-glass overflow-hidden flex flex-col relative hover:shadow-[0_20px_50px_rgba(148,163,184,0.22)] transition-shadow`}
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${hobby.gradient} opacity-30 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none`}
@@ -33,7 +30,7 @@ export default function HobbiesSection() {
 
               {/* Photo frame */}
               <div className="relative p-3 pb-0">
-                <div className="relative overflow-hidden rounded-[1.5rem] aspect-[16/10] bg-white/70 ring-1 ring-white/80">
+                <div className="relative overflow-hidden rounded-glass-sm aspect-[16/10] bg-white/70 ring-1 ring-white/80">
                   <img
                     src={hobby.image}
                     alt={hobby.title}
@@ -48,7 +45,7 @@ export default function HobbiesSection() {
               {/* Content */}
               <div className="relative p-5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+                  <h3 className="text-lg sm:text-xl font-display font-bold text-slate-900 mb-2">
                     {hobby.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">

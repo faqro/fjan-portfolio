@@ -15,6 +15,10 @@ import shabodiLogo from "@/assets/xp/shabodi.jpg";
 import orionLogo from "@/assets/xp/orion.jpg";
 import vdcLogo from "@/assets/xp/vdc.jpg";
 import awsLogo from "@/assets/xp/aws.jpg";
+import cuLogo from "@/assets/xp/cu.jpg";
+import ubcLogo from "@/assets/xp/ubc.jpg";
+import uhLogo from "@/assets/xp/uh.jpg";
+import uwgLogo from "@/assets/xp/uwg.jpg";
 
 import instagramLogo from "@/assets/instagram.svg";
 import githubLogo from "@/assets/github.svg";
@@ -238,6 +242,7 @@ export const experienceList = [
 export const educationList = [
   {
     company: "Carleton University",
+    image: cuLogo,
     role: "Bachelor of Computer Science (Honours)",
     date: "Sep 2024 - May 2027",
     location: "Ottawa, Canada",
@@ -246,6 +251,7 @@ export const educationList = [
   },
   {
     company: "University of West Georgia",
+    image: uwgLogo,
     role: "Transient Student",
     date: "Jan 2024 - Mar 2024",
     location: "Carrollton, Georgia",
@@ -253,6 +259,7 @@ export const educationList = [
   },
   {
     company: "University of Helsinki",
+    image: uhLogo,
     role: "Transient Student",
     date: "Oct 2023 - Mar 2024",
     location: "Helsinki, Finland",
@@ -260,6 +267,7 @@ export const educationList = [
   },
   {
     company: "The University of British Columbia",
+    image: ubcLogo,
     role: "Bachelor of Science",
     date: "Sep 2023 - Apr 2024",
     location: "Vancouver, Canada",

@@ -244,7 +244,7 @@ export const educationList = [
     company: "Carleton University",
     image: cuLogo,
     role: "Bachelor of Computer Science (Honours)",
-    date: "Sep 2024 - May 2027",
+    date: "Sep 2024 - Jun 2027",
     location: "Ottawa, Canada",
     current: true,
     accent: "from-rose-100/60 to-amber-50/60",
